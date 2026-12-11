@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>图书分类 - 叮叮书店</title>
+    <meta name="keywords" content="网上书店, 计算机, 前端技术">
+    <meta name="description" content="叮叮书店是销售信息技术及相关图书的垂直网站">
+    <meta name="robots" content="index,follow">
+    <link rel="icon" href="images/favicon.ico">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/pages.css">
+</head>
+<body class="home category">
+    <!-- 顶部广告 -->
+    <div id="top-advert" class="center">
+        <a href="#"><img src="images/top-advert.jpg" alt="广告"></a>
+    </div>
+
+    <!-- 页眉：5 列网格，logo / 站内搜索（占 3 列）/ 购物车 -->
+    <div id="sticky">
+    <div class="full-width" id="top">
+        <header id="page-top" class="center">
+            <div id="logo">
+                <a href="index.html"><img src="images/logo.png" alt="叮叮书店"></a>
+            </div>
+
+            <div id="search">
+                <form action="index.html" method="get">
+                    <input type="search" placeholder="站内搜索">
+                    <input type="submit" value="搜索">
+                </form>
+            </div>
+
+            <div id="cart">
+                <ul>
+                    <li id="cart-position">
+                        <a href="cart.html" class="cart-head"><span class="icon-cart"></span><sup>2</sup></a>
+                        <ul id="dropdown-cart">
+                            <li>
+                                <div class="cart-thumb">
+                                    <a href="#"><img src="images/recommend3.jpg" alt=""></a>
+                                </div>
+                                <div class="cart-tittle">
+                                    <a href="#">Spring Boot 开发实战</a><br>
+                                    <span>29.90 x 1</span>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="cart-thumb">
+                                    <a href="#"><img src="images/new2.jpg" alt=""></a>
+                                </div>
+                                <div class="cart-tittle">
+                                    <a href="#">Kubernetes 权威指南</a><br>
+                                    <span>84.60 x 1</span>
+                                </div>
+                            </li>
+                            <li id="btn-cart"><a href="cart.html">去购物车</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </header>
+    </div>
+
+    <!-- 主导航 -->
+    <nav class="center">
+        <ul>
+            <li><a href="index.html">首页</a></li>
+            <li class="current"><a href="category.html">图书分类</a>
+                <ul>
+                    <li><a href="#">编程语言</a></li>
+                    <li><a href="#">大数据</a></li>
+                    <li><a href="#">人工智能</a></li>
+                    <li><a href="#">网页制作</a></li>
+                    <li><a href="#">图形图像</a></li>
+                </ul>
+            </li>
+            <li><a href="ebook.html">电子书</a></li>
+            <li><a href="contact.html">客户服务</a></li>
+            <li><a href="about.html">关于我们</a></li>
+        </ul>
+    </nav>
+    </div>
+
+    <section class="crumb-nav">您现在的位置：<a href="index.html">首页</a> &gt; 图书分类</section>
+
+<main class="center">
+        <!-- 内容顶部：图书分类 1 列 + 横幅 3 列 + 用户信息 1 列 -->
+        <header id="main-content-top">
+            <section id="classify">
+                <h3><span class="icon-classify"></span>图书分类</h3>
+                <ul>
+                    <li>编程语言
+                        <ul>
+                            <li><a href="#">Python</a></li>
+                            <li><a href="#">Java</a></li>
+                            <li><a href="#">Android</a></li>
+                            <li><a href="#">C语言</a></li>
+                            <li><a href="#">C#</a></li>
+                        </ul>
+                    </li>
+                    <li>大数据
+                        <ul>
+                            <li><a href="#">数据挖掘</a></li>
+                            <li><a href="#">SQL语言</a></li>
+                            <li><a href="#">Mysql</a></li>
+                            <li><a href="#">Oracle</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#">人工智能</a></li>
+                    <li>网页制作
+                        <ul>
+                            <li><a href="#">HTML5</a></li>
+                            <li><a href="#">CSS3</a></li>
+                            <li><a href="#">JavaScript</a></li>
+                            <li><a href="#">网页设计</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#">图形图像</a></li>
+                </ul>
+            </section>
+
+            <div id="banner">
+                <dl>
+                    <dt><a href="#" id="a1" class="active">1</a><a href="#" id="a2">2</a><a href="#" id="a3">3</a><a href="#" id="a4">4</a><a href="#" id="a5">5</a></dt>
+                    <dd><a href="#"><img src="images/b-ad1.jpg" id="b-ad" alt="广告"></a></dd>
+                </dl>
+            </div>
+
+            <div id="user-news">
+                <section id="user">
+                    <div id="date-time">2021年3月31日 星期三 10:41:20</div>
+                    <h3>Hi~欢迎叮叮！</h3>
+                    <div>
+                        <a href="#" class="login">登录</a> | <a href="#" class="login">注册</a>
+                    </div>
+                    <div>
+                        <a href="#" id="btn-new">新人福利</a>
+                        <a href="#" id="btn-vip">VIP会员</a>
+                    </div>
+                </section>
+
+                <section id="news">
+                    <div>
+                        <h4>叮叮快报</h4>
+                    </div>
+                    <ul>
+                        <li><a href="#">清华大学出版社面向社会开放资源一览</a></li>
+                        <li><a href="#">抗击新冠肺炎应急手册出版</a></li>
+                        <li><a href="#">教育部倡议全国大学生"停学不停课"</a></li>
+                        <li><a href="#">50万图书折半促销</a></li>
+                        <li><a href="#">《Web前端设计从入门到实战》限时免费</a></li>
+                    </ul>
+                </section>
+            </div>
+        </header>
+
+        <!-- 主要内容：左侧 4 份 + 右侧边栏 1 份 -->
+        <div id="main-content">
+            <div id="main-content-left">
+
+<div class="short">
+    <h3>图书分类</h3>
+    <ul>
+        <li><p>第 1～12 条 共 756 条记录</p></li>
+        <li>
+            <select class="selectpicker">
+                <option>默认排序</option>
+                <option>按销量排序</option>
+                <option>按价格排序</option>
+                <option>按上架时间排序</option>
+            </select>
+        </li>
+        <li>
+            <a href="#" title="网格视图"><span class="icon-sort1"></span></a>
+            <a href="#" title="列表视图"><span class="icon-sort2"></span></a>
+        </li>
+    </ul>
+</div>
+
+<div class="list">
+    <div class="book">
+        <div class="book-left">
+            <a href="details.html"><img src="images/cover.jpg" alt="Web前端设计从入门到实战"></a>
+        </div>
+        <div class="book-body">
+            <div class="coll">
+                <a href="details.html"><h3>Web 前端设计从入门到实战——HTML5、CSS3、JavaScript 项目案例开发（第 2 版）</h3></a>
+                <h5>张树明 著</h5>
+                <h4 class="tag">编辑推荐</h4>
+                <p>本书基于 Web 标准和响应式 Web 设计思想，深入浅出地介绍了 Web 前端设计技术的基础知识，对 Web 体系结构、HTML5、CSS3、JavaScript 和网站制作流程进行了详细讲解。</p>
+            </div>
+            <div class="coll2">
+                <div class="price">单价：￥69.60</div>
+                <div>是否现货：现货</div>
+                <div>出版社：清华大学出版社</div>
+                <a href="cart.html" class="btn-cart"><span class="icon-cart"></span>加入购物车</a>
+                <div class="stars"><span class="icon-star"></span><span class="icon-star"></span><span class="icon-star"></span><span class="icon-star"></span><span class="icon-star"></span> 5 评论</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="book">
+        <div class="book-left">
+            <a href="details.html"><img src="images/recommend4.jpg" alt="深入理解Java虚拟机"></a>
+        </div>
+        <div class="book-body">
+            <div class="coll">
+                <a href="details.html"><h3>深入理解 Java 虚拟机</h3></a>
+                <h5>周志明 著</h5>
+                <h4 class="tag">编辑推荐</h4>
+                <p>这是一部从工作原理和工程实践两个维度深入剖析 JVM 的著作，是计算机领域公认的经典，繁体版在中国台湾也颇受欢迎。</p>
+            </div>
+            <div class="coll2">
+                <div class="price">单价：￥35.00</div>
+                <div>是否现货：现货</div>
+                <div>出版社：机械工业出版社</div>
+                <a href="cart.html" class="btn-cart"><span class="icon-cart"></span>加入购物车</a>
+                <div class="stars"><span class="icon-star"></span><span class="icon-star"></span><span class="icon-star"></span><span class="icon-star"></span><span class="icon-star"></span> 5 评论</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="book">
+        <div class="book-left">
+            <a href="details.html"><img src="images/recommend2.jpg" alt="最强Android架构大剖析"></a>
+        </div>
+        <div class="book-body">
+            <div class="coll">
+                <a href="details.html"><h3>最强 Android 架构大剖析</h3></a>
+                <h5>本书编写组 著</h5>
+                <h4 class="tag">编辑推荐</h4>
+                <p>本书作者以研究操作系统并从事相关培训工作为生，是业内人士著名的操作系统专家，全书从 Android 系统架构入手，逐层剖析应用框架、系统服务与底层实现。</p>
+            </div>
+            <div class="coll2">
+                <div class="price">单价：￥84.60</div>
+                <div>是否现货：现货</div>
+                <div>出版社：机械工业出版社</div>
+                <a href="cart.html" class="btn-cart"><span class="icon-cart"></span>加入购物车</a>
+                <div class="stars"><span class="icon-star"></span><span class="icon-star"></span><span class="icon-star"></span><span class="icon-star"></span><span class="icon-star"></span> 5 评论</div>
+            </div>
+        </div>
+    </div>
+
+    <ul class="pagination">
+        <li><a href="#">&lt;</a></li>
+        <li class="current"><a href="#">1</a></li>
+        <li><a href="#">2</a></li>
+        <li><a href="#">3</a></li>
+        <li><a href="#">&gt;</a></li>
+    </ul>
+
+    <section id="browser">
+        <h3>最近浏览</h3>
+        <div class="content">
+            <div class="content-item">
+                <span class="mark">新</span>
+                <div class="new-description">
+                    <a href="details.html"><img src="images/new1.jpg" alt="动手学深度学习"></a>
+                    <h3><a href="details.html">动手学深度学习</a></h3>
+                    <span>单价：￥84.50</span>
+                    <a href="cart.html" class="main-content-cart"><span class="icon-cart"></span></a>
+                </div>
+            </div>
+            <div class="content-item">
+                <span class="mark1">50%</span>
+                <div class="description">
+                    <a href="details.html"><img src="images/sale1.jpg" alt="轻松学习Python数据分析"></a>
+                    <h3><a href="details.html">轻松学习 Python 数据分析</a></h3>
+                    <span>现价：￥28.05</span>
+                    <span>原价：<del>￥56.10</del></span>
+                    <a href="cart.html" class="main-content-cart"><span class="icon-cart"></span></a>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+            </div>
+
+            
+<aside>
+    <h4>分类</h4>
+    <div class="checkbox">
+        <ul>
+            <li><input id="cate1" class="styled" type="checkbox"><label for="cate1">编程语言</label></li>
+            <li><input id="cate2" class="styled" type="checkbox"><label for="cate2">大数据</label></li>
+            <li><input id="cate3" class="styled" type="checkbox"><label for="cate3">人工智能</label></li>
+            <li><input id="cate4" class="styled" type="checkbox"><label for="cate4">网页制作</label></li>
+            <li><input id="cate5" class="styled" type="checkbox"><label for="cate5">图形图像</label></li>
+        </ul>
+    </div>
+
+    <h4>出版社专区</h4>
+    <div class="checkbox">
+        <ul>
+            <li><input id="brand1" class="styled" type="checkbox"><label for="brand1">清华大学出版社 <span>(217)</span></label></li>
+            <li><input id="brand2" class="styled" type="checkbox"><label for="brand2">机械工业出版社 <span>(79)</span></label></li>
+            <li><input id="brand3" class="styled" type="checkbox"><label for="brand3">北京大学出版社 <span>(283)</span></label></li>
+            <li><input id="brand4" class="styled" type="checkbox"><label for="brand4">辽宁人民出版社 <span>(79)</span></label></li>
+            <li><input id="brand5" class="styled" type="checkbox"><label for="brand5">北方出版社 <span>(283)</span></label></li>
+        </ul>
+    </div>
+
+    <h4>评定等级</h4>
+    <div class="rating">
+        <ul>
+            <li><a href="#"><span class="icon-star"></span><span class="icon-star"></span><span class="icon-star"></span><span class="icon-star"></span><span class="icon-star"></span> (218)</a></li>
+            <li><a href="#"><span class="icon-star"></span><span class="icon-star"></span><span class="icon-star"></span><span class="icon-star"></span> (18)</a></li>
+            <li><a href="#"><span class="icon-star"></span><span class="icon-star"></span><span class="icon-star"></span> (9)</a></li>
+            <li><a href="#"><span class="icon-star"></span><span class="icon-star"></span> (2)</a></li>
+            <li><a href="#"><span class="icon-star"></span> (1)</a></li>
+        </ul>
+    </div>
+</aside>
+
+        </div>
+    </main>
+
+    <div class="full-width">
+        <footer class="center">
+            <div class="col">
+                <h4>购物指南</h4>
+                <ul>
+                    <li><a href="#">购物流程</a></li>
+                    <li><a href="#">会员介绍</a></li>
+                    <li><a href="#">联系客服</a></li>
+                </ul>
+            </div>
+            <div class="col">
+                <h4>配送方式</h4>
+                <ul>
+                    <li><a href="#">上门自提</a></li>
+                    <li><a href="#">限时达</a></li>
+                </ul>
+            </div>
+            <div class="col">
+                <h4>支付方式</h4>
+                <ul>
+                    <li><a href="#">货到付款</a></li>
+                    <li><a href="#">在线支付</a></li>
+                </ul>
+            </div>
+            <div class="col">
+                <h4>售后服务</h4>
+                <ul>
+                    <li><a href="#">售后政策</a></li>
+                    <li><a href="#">价格保护</a></li>
+                </ul>
+            </div>
+        </footer>
+    </div>
+
+    <div id="copyright" class="center">
+        <div>
+            Copyright © 2020-2028 <a href="index.html">叮叮书店</a> 版权所有 | 京ICP证000001号音像制品经营许可证
+            <a href="http://jigsaw.w3.org/css-validator/check/referer"><img src="images/vcss.gif" alt="Valid CSS!"></a>
+        </div>
+        <address>通讯地址：清华大学学研大厦A座&nbsp;&nbsp;电话：(010) 00000000&nbsp;&nbsp;网管信箱：netadmin@tup.tsinghua.edu.cn</address>
+    </div>
+</body>
+</html>

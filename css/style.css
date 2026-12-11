@@ -1,0 +1,2812 @@
+@charset "utf-8";
+
+/* ==========================================================================
+   叮叮书店 公共样式表
+   布局要求：整页使用 float（浮动）与 position（定位）完成，不使用 flex / grid
+   页面：index.html / category.html / cart1.html / contact1.html
+   ========================================================================== */
+
+/* 图标字体：Font Awesome 4.7，随样式表放在 fonts 目录 */
+@font-face {
+    font-family: "FontAwesome";
+    src: url("../fonts/fontawesome-webfont.woff2") format("woff2"),
+         url("../fonts/fontawesome-webfont.woff") format("woff");
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* --------------------------------------------------------------------------
+   1. 基础重置
+   -------------------------------------------------------------------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font: 14px/1.5 "Microsoft YaHei", "微软雅黑", Arial, sans-serif;
+    color: #333;
+    background-color: #fff;
+}
+
+ul,
+ol {
+    list-style: none;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    border: 0;
+    vertical-align: middle;
+}
+
+input,
+button,
+select,
+textarea {
+    font-family: inherit;
+    font-size: inherit;
+    outline: none;
+}
+
+/* 版心：1200px 宽，水平居中 */
+.center {
+    width: 1200px;
+    margin: 0 auto;
+}
+
+/* --------------------------------------------------------------------------
+   2. 图标字体（栏目标题、购物车、星级等）
+   -------------------------------------------------------------------------- */
+[class^="icon-"]::before,
+[class*=" icon-"]::before {
+    font-family: FontAwesome;
+    font-style: normal;
+    font-weight: normal;
+    display: inline-block;
+}
+
+.icon-cart::before { content: "\f07a"; }
+.icon-classify::before { content: "\f022"; }
+.icon-book::before { content: "\f02d"; }
+.icon-new::before { content: "\f044"; }
+.icon-sale::before { content: "\f295"; }
+.icon-sell::before { content: "\f073"; }
+.icon-partner::before { content: "\f2b5"; }
+.icon-about::before { content: "\f143"; }
+.icon-contact::before { content: "\f199"; }
+.icon-star::before { content: "\f005"; }
+.icon-sort1::before { content: "\f00a"; }
+.icon-sort2::before { content: "\f00b"; }
+
+/* --------------------------------------------------------------------------
+   3. 页面顶部广告
+   -------------------------------------------------------------------------- */
+#top-advert {
+    padding-top: 8px;
+}
+
+#top-advert a {
+    display: block;
+    line-height: 0;
+}
+
+#top-advert img {
+    display: block;
+    width: 1200px;
+    height: 200px;
+}
+
+/* --------------------------------------------------------------------------
+   4. 页眉（logo + 站内搜索 + 购物车）
+   页眉背景整行铺满，内容放进 .center 版心
+   -------------------------------------------------------------------------- */
+header {
+    height: 96px;
+    background-color: #a3d65d;
+    position: relative;
+    z-index: 100;
+}
+
+header .center {
+    height: 96px;
+    position: relative;
+}
+
+/* logo 左浮动 */
+.logo {
+    float: left;
+    margin: 14px 0 0 30px;
+}
+
+.logo img {
+    display: block;
+    width: 176px;
+    height: 68px;
+}
+
+/* 站内搜索左浮动 */
+.search {
+    float: left;
+    margin: 30px 0 0 100px;
+    width: 600px;
+    height: 36px;
+}
+
+.search input {
+    float: left;
+    width: 520px;
+    height: 36px;
+    padding: 0 10px;
+    border: 1px solid #fff;
+    background-color: #fff;
+    color: #333;
+}
+
+.search button {
+    float: left;
+    width: 80px;
+    height: 36px;
+    border: 0;
+    background-color: #8bc734;
+    color: #fff;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.search button:hover {
+    background-color: #6f9f2c;
+}
+
+/* 购物车右浮动 */
+.cart {
+    float: right;
+    margin: 22px 96px 0 0;
+}
+
+.cart ul {
+    position: relative;
+}
+
+#cart-position {
+    position: relative;
+}
+
+.cart-head {
+    display: block;
+    position: relative;
+    padding: 0 8px;
+}
+
+.cart-head .icon-cart {
+    font-size: 30px;
+    line-height: 1;
+    color: #2f4f1f;
+}
+
+.cart-head:hover .icon-cart {
+    color: #3f6b28;
+}
+
+.cart-head sup {
+    position: absolute;
+    top: -8px;
+    right: -6px;
+    width: 18px;
+    height: 18px;
+    line-height: 18px;
+    text-align: center;
+    font-size: 11px;
+    color: #e60012;
+    background-color: #fff;
+    border-radius: 50%;
+}
+
+/* 购物车下拉面板：绝对定位在购物车图标下方，悬停显示 */
+.cart-content {
+    display: none;
+    position: absolute;
+    top: 44px;
+    right: -6px;
+    width: 212px;
+    padding: 10px;
+    background-color: #fff;
+    border: 1px solid #cfe3a5;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+    z-index: 200;
+}
+
+#cart-position:hover .cart-content {
+    display: block;
+}
+
+.cart-thumb {
+    clear: both;
+    float: left;
+    width: 60px;
+    margin-bottom: 8px;
+}
+
+.cart-thumb img {
+    display: block;
+    width: 56px;
+    height: 56px;
+    border: 1px solid #eee;
+}
+
+.cart-title {
+    float: left;
+    width: 122px;
+    padding-left: 6px;
+    font-size: 12px;
+    line-height: 1.5;
+    margin-bottom: 8px;
+}
+
+.cart-title a:hover {
+    color: #6f9f2c;
+}
+
+#btn-cart {
+    clear: both;
+    padding-top: 8px;
+    border-top: 1px dashed #ddd;
+    text-align: center;
+}
+
+#btn-cart a {
+    display: inline-block;
+    padding: 4px 20px;
+    font-size: 12px;
+    color: #fff;
+    background-color: #8bc734;
+    border-radius: 12px;
+}
+
+#btn-cart a:hover {
+    background-color: #3f6b28;
+}
+
+/* --------------------------------------------------------------------------
+   5. 主导航（5 个菜单项各占 20%，图书分类带下拉二级菜单）
+   -------------------------------------------------------------------------- */
+nav {
+    height: 44px;
+    background-color: #e9fad1;
+    position: relative;
+    z-index: 90;
+}
+
+nav > ul {
+    /* 清除浮动，同时不能使用 overflow:hidden，否则会裁掉下拉菜单 */
+    zoom: 1;
+}
+
+nav > ul::after {
+    content: "";
+    display: block;
+    clear: both;
+}
+
+nav > ul > li {
+    float: left;
+    width: 20%;
+    position: relative;
+}
+
+nav > ul > li > a {
+    display: block;
+    height: 44px;
+    line-height: 44px;
+    text-align: center;
+    font-size: 16px;
+    color: #2f4f1f;
+}
+
+nav > ul > li > a:hover,
+nav > ul > li:hover > a,
+nav > ul > li.current > a {
+    background-color: #8bc734;
+    color: #fff;
+}
+
+/* 二级菜单：绝对定位，默认隐藏 */
+nav ul ul {
+    display: none;
+    position: absolute;
+    left: 0;
+    top: 44px;
+    width: 100%;
+    background-color: #fff;
+    border: 1px solid #a3d65d;
+    border-top: 0;
+    z-index: 95;
+}
+
+nav ul li:hover > ul {
+    display: block;
+}
+
+nav ul ul li {
+    width: 100%;
+}
+
+nav ul ul a {
+    display: block;
+    height: 34px;
+    line-height: 34px;
+    text-align: center;
+    font-size: 13px;
+    color: #2f4f1f;
+    border-top: 1px dashed #dbe8c6;
+}
+
+nav ul ul a:hover {
+    background-color: #a3d65d;
+    color: #fff;
+}
+
+/* --------------------------------------------------------------------------
+   6. 主体内容框
+   -------------------------------------------------------------------------- */
+main {
+    width: 1200px;
+    margin: 0 auto;
+    padding-bottom: 20px;
+    background-color: #f7fbed;
+    overflow: hidden;
+}
+
+/* 顶部三栏：图书分类 240 + 横幅 720 + 用户信息 240 */
+.content-header {
+    overflow: hidden;
+}
+
+/* 6.1 左侧图书分类 */
+.book-categories {
+    float: left;
+    width: 240px;
+    min-height: 354px;
+    padding: 10px 12px;
+}
+
+.book-categories h3 {
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid #dbe8c6;
+    font-size: 14px;
+    color: #2f4f1f;
+}
+
+.book-categories h3 .icon-classify {
+    margin-right: 6px;
+    font-size: 16px;
+    color: #8bc734;
+}
+
+.book-categories > ul > li {
+    position: relative;
+    line-height: 26px;
+    font-size: 13px;
+    color: #3f5c2a;
+}
+
+.book-categories > ul > li > ul {
+    overflow: hidden;
+    margin-bottom: 6px;
+}
+
+.book-categories > ul > li > ul > li {
+    float: left;
+    margin-right: 8px;
+    line-height: 20px;
+    font-size: 12px;
+}
+
+.book-categories a:hover {
+    color: #8bc734;
+}
+
+/* 6.2 中间横幅广告：图片下方绝对定位 5 个圆点 */
+#banner {
+    float: left;
+    width: 720px;
+    position: relative;
+}
+
+#banner dl {
+    padding-bottom: 30px;
+}
+
+#banner dd img {
+    display: block;
+    width: 720px;
+    height: 324px;
+}
+
+#banner dt {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 30px;
+    line-height: 30px;
+    text-align: center;
+}
+
+#banner dt a {
+    display: inline-block;
+    width: 22px;
+    height: 22px;
+    line-height: 22px;
+    margin: 0 5px;
+    text-align: center;
+    font-size: 12px;
+    color: #fff;
+    background-color: #a3d65d;
+    border-radius: 50%;
+}
+
+#banner dt a:hover,
+#banner dt a.active {
+    background-color: #5e8c22;
+}
+
+/* 6.3 右侧用户信息与叮叮快报 */
+.user-news {
+    float: right;
+    width: 240px;
+    min-height: 354px;
+    padding: 10px 12px;
+    font-size: 12px;
+}
+
+.user-news > p {
+    text-align: right;
+    color: #777;
+}
+
+.user-news > h3 {
+    margin: 6px 0 2px;
+    font-size: 14px;
+    color: #2f4f1f;
+}
+
+.user-news > div {
+    line-height: 28px;
+    text-align: center;
+}
+
+.user-news .login {
+    color: #4a7a1f;
+}
+
+.user-news .login:hover {
+    color: #8bc734;
+}
+
+.user-news #btn-new,
+.user-news #btn-vip {
+    display: inline-block;
+    margin: 3px 2px 0;
+    padding: 1px 12px;
+    font-size: 12px;
+    color: #fff;
+    background-color: #e64a3b;
+    border-radius: 10px;
+    line-height: 20px;
+}
+
+.user-news #btn-new:hover,
+.user-news #btn-vip:hover {
+    background-color: #c93022;
+}
+
+.user-news h4 {
+    height: 26px;
+    line-height: 26px;
+    margin: 12px 0 6px;
+    text-align: center;
+    font-size: 13px;
+    color: #fff;
+    background-color: #a3d65d;
+}
+
+.user-news ul li {
+    height: 22px;
+    line-height: 22px;
+    padding-left: 10px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    background: url("../images/bullet.png") no-repeat left center;
+}
+
+.user-news ul li a {
+    color: #3f5c2a;
+}
+
+.user-news ul li a:hover {
+    color: #8bc734;
+}
+
+/* --------------------------------------------------------------------------
+   7. 首页内容区：左侧 960 + 右侧边栏 240
+   -------------------------------------------------------------------------- */
+.main-content-wrapper {
+    overflow: hidden;
+}
+
+article.left-content {
+    float: left;
+    width: 960px;
+}
+
+aside.sidebar {
+    float: right;
+    width: 240px;
+    padding: 0 12px;
+}
+
+/* 每个栏目的标题条为浅绿色，书目区为白色 */
+article.left-content > section {
+    margin-bottom: 0;
+    padding: 0 12px;
+    background-color: transparent;
+}
+
+/* 栏目标题：图标 + 标题 + 右侧“查看更多”按钮 */
+article.left-content > section > h2 {
+    position: relative;
+    height: 38px;
+    margin: 0 -12px;
+    padding: 6px 12px 0 38px;
+    border-bottom: 1px solid #a3d65d;
+    background-color: #f7fbed;
+    font-size: 16px;
+    line-height: 32px;
+    color: #2f4f1f;
+}
+
+article.left-content > section > h2::before {
+    position: absolute;
+    left: 12px;
+    top: 6px;
+    font-family: FontAwesome;
+    font-size: 20px;
+    line-height: 32px;
+    color: #8bc734;
+}
+
+.weekly-recommend > h2::before { content: "\f02d"; }
+.new-books > h2::before { content: "\f044"; }
+.promotions > h2::before { content: "\f295"; }
+
+article.left-content > section > h2 > a {
+    position: absolute;
+    right: 12px;
+    top: 5px;
+    width: 108px;
+    height: 28px;
+    line-height: 28px;
+    text-align: center;
+    font-size: 12px;
+    color: #fff;
+    background-color: #a3d65d;
+    overflow: hidden;
+}
+
+article.left-content > section > h2 > a:hover {
+    background-color: #6f9f2c;
+}
+
+/* 悬停时由上方滑入的深色遮罩 */
+article.left-content > section > h2 > a .title-cover {
+    display: block;
+    position: absolute;
+    left: 0;
+    top: -100%;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(63, 107, 40, 0.35);
+    transition: top 0.3s linear;
+}
+
+article.left-content > section > h2 > a:hover .title-cover {
+    top: 0;
+}
+
+/* 书目列表：每行 4 本，浮动排列 */
+article.left-content > section > ul {
+    margin: 0 -12px;
+    padding: 10px 12px 8px;
+    background-color: #fff;
+    overflow: hidden;
+}
+
+article.left-content > section > ul > li {
+    position: relative;
+    float: left;
+    width: 25%;
+    padding: 8px 10px 18px;
+    text-align: center;
+}
+
+article.left-content > section > ul > li > a {
+    display: block;
+}
+
+article.left-content > section > ul > li img {
+    display: block;
+    width: 150px;
+    height: 150px;
+    margin: 0 auto;
+    border: 1px solid #f0f0f0;
+    background-color: #fff;
+}
+
+article.left-content > section > ul > li h3 {
+    height: 22px;
+    margin: 8px 0 2px;
+    line-height: 22px;
+    font-size: 13px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+article.left-content > section > ul > li h3 a:hover {
+    color: #6f9f2c;
+}
+
+article.left-content > section > ul > li p {
+    padding: 0 24px 0 4px;
+    font-size: 12px;
+    line-height: 20px;
+    color: #777;
+}
+
+article.left-content > section > ul > li p del {
+    color: #aaa;
+}
+
+/* 单品购物车小按钮：绝对定位到卡片右下角 */
+.main-content-cart {
+    position: absolute;
+    right: 14px;
+    bottom: 16px;
+    width: 26px;
+    height: 26px;
+    line-height: 26px;
+    text-align: center;
+    background-color: #d7e9b4;
+    border-radius: 50%;
+}
+
+.main-content-cart .icon-cart {
+    font-size: 12px;
+    color: #fff;
+}
+
+.main-content-cart:hover {
+    background-color: #8bc734;
+}
+
+/* 只有第 1 至 3 本推荐书带编辑推荐文字，按样例隐藏 */
+.weekly-recommend li p + p {
+    display: none;
+}
+
+/* “新”字圆形角标 */
+.new-books li::before {
+    content: "新";
+    position: absolute;
+    top: 10px;
+    left: 14px;
+    width: 30px;
+    height: 30px;
+    line-height: 30px;
+    text-align: center;
+    font-size: 12px;
+    color: #fff;
+    background-color: #3f6b28;
+    border-radius: 50%;
+    z-index: 3;
+}
+
+/* 促销折扣圆形角标 */
+.promotions li::before {
+    position: absolute;
+    top: 10px;
+    left: 14px;
+    width: 30px;
+    height: 30px;
+    line-height: 30px;
+    text-align: center;
+    font-size: 11px;
+    color: #fff;
+    background-color: #e60012;
+    border-radius: 50%;
+    z-index: 3;
+}
+
+.promotions li:nth-child(1)::before { content: "50%"; }
+.promotions li:nth-child(2)::before { content: "90%"; }
+.promotions li:nth-child(3)::before { content: "10%"; }
+.promotions li:nth-child(4)::before { content: "20%"; }
+
+/* --------------------------------------------------------------------------
+   8. 右侧边栏：畅销图书、合作伙伴、关于书店
+   -------------------------------------------------------------------------- */
+aside.sidebar section {
+    margin-bottom: 20px;
+}
+
+aside.sidebar h3 {
+    padding-bottom: 7px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid #a3d65d;
+    font-size: 14px;
+    color: #2f4f1f;
+}
+
+aside.sidebar h3 [class^="icon-"] {
+    margin-right: 6px;
+    font-size: 16px;
+    color: #8bc734;
+}
+
+/* 畅销图书：用计数器生成 1-5 的绿色编号 */
+.bestsellers {
+    counter-reset: bestseller;
+}
+
+.bestsellers .curr {
+    position: relative;
+    height: 30px;
+    padding-left: 26px;
+    line-height: 30px;
+    border-bottom: 1px dashed #d8d8d8;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: 12px;
+}
+
+.bestsellers .curr::before {
+    counter-increment: bestseller;
+    content: counter(bestseller);
+    position: absolute;
+    left: 0;
+    top: 5px;
+    width: 18px;
+    height: 18px;
+    line-height: 18px;
+    text-align: center;
+    font-size: 11px;
+    color: #fff;
+    background-color: #a3d65d;
+    border-radius: 2px;
+}
+
+.bestsellers .p-img {
+    display: none;
+}
+
+.bestsellers .p-name {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.bestsellers .p-name strong,
+.bestsellers .p-name del {
+    display: none;
+}
+
+.bestsellers .curr a {
+    color: #333;
+}
+
+.bestsellers .curr a:hover {
+    color: #6f9f2c;
+}
+
+/* 合作伙伴 */
+.partners li {
+    line-height: 24px;
+    font-size: 12px;
+}
+
+.partners li a {
+    color: #4a5a3a;
+}
+
+.partners li a:hover {
+    color: #6f9f2c;
+}
+
+/* 关于书店 */
+.about .content img {
+    display: block;
+    width: 100%;
+    border: 1px solid #e5efd7;
+}
+
+.about .content p {
+    margin-top: 6px;
+    font-size: 12px;
+    line-height: 1.8;
+    color: #666;
+}
+
+/* --------------------------------------------------------------------------
+   9. 页脚
+   -------------------------------------------------------------------------- */
+footer {
+    margin-top: 20px;
+}
+
+.footer-links {
+    padding: 16px 0 12px;
+    background-color: #a3d65d;
+    overflow: hidden;
+}
+
+.footer-links .center {
+    overflow: hidden;
+}
+
+.footer-links dl {
+    float: left;
+    width: 25%;
+    padding-left: 110px;
+}
+
+.footer-links dt {
+    font-size: 13px;
+    font-weight: bold;
+    line-height: 26px;
+    color: #2f4f1f;
+}
+
+.footer-links dd {
+    line-height: 24px;
+    font-size: 12px;
+}
+
+.footer-links dd a {
+    color: #3f5c2a;
+}
+
+.footer-links dd a:hover {
+    color: #fff;
+}
+
+.copyright {
+    padding: 12px 0;
+    background-color: #f7fbed;
+    text-align: center;
+    font-size: 12px;
+    color: #777;
+}
+
+.copyright p {
+    line-height: 22px;
+}
+
+.copyright a {
+    color: #4a7a1f;
+}
+
+.copyright a:hover {
+    color: #8bc734;
+}
+
+.copyright address {
+    font-style: normal;
+    line-height: 22px;
+}
+
+.copyright img {
+    width: 80px;
+    vertical-align: middle;
+}
+
+/* --------------------------------------------------------------------------
+   10. 图书分类页（category.html）
+   -------------------------------------------------------------------------- */
+.crumb-nav {
+    padding: 8px 0;
+    font-size: 13px;
+    color: #666;
+}
+
+.crumb-nav a {
+    color: #4a7a1f;
+}
+
+.crumb-nav a:hover {
+    color: #8bc734;
+}
+
+.category-content {
+    overflow: hidden;
+}
+
+/* 左侧书目列表 */
+.book-list {
+    float: left;
+    width: 960px;
+}
+
+.list-header {
+    padding: 8px 0 10px;
+    margin-bottom: 12px;
+    border-bottom: 2px solid #a3d65d;
+    overflow: hidden;
+}
+
+.list-header h3 {
+    float: left;
+    font-size: 18px;
+    color: #2f4f1f;
+}
+
+.list-header .record {
+    float: left;
+    margin: 4px 0 0 20px;
+    font-size: 12px;
+    color: #777;
+}
+
+/* 排序控件：绝对定位到标题行右侧 */
+.list-header .sort {
+    float: right;
+    position: relative;
+    padding-top: 2px;
+}
+
+.list-header .sort select {
+    height: 26px;
+    padding: 0 6px;
+    border: 1px solid #cfe3a5;
+    background-color: #fff;
+    color: #333;
+}
+
+.list-header .sort a {
+    display: inline-block;
+    width: 26px;
+    height: 26px;
+    margin-left: 4px;
+    line-height: 26px;
+    text-align: center;
+    color: #fff;
+    background-color: #a3d65d;
+    vertical-align: top;
+}
+
+.list-header .sort a:hover {
+    background-color: #6f9f2c;
+}
+
+/* 单本图书：封面左浮动，信息与价格分列 */
+.book {
+    margin-bottom: 12px;
+    padding: 14px;
+    border: 1px solid #a3d65d;
+    background-color: #fff;
+    overflow: hidden;
+}
+
+.book-left {
+    float: left;
+    width: 190px;
+    text-align: center;
+}
+
+.book-left img {
+    width: 170px;
+    height: 170px;
+    border: 1px solid #eee;
+    object-fit: contain;
+}
+
+.book-left img.cover-tall {
+    height: 232px;
+}
+
+.book-body {
+    float: left;
+    width: 500px;
+    padding: 0 10px;
+}
+
+.book-body h3 {
+    margin-bottom: 8px;
+    text-align: center;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.book-body h3 a:hover {
+    color: #6f9f2c;
+}
+
+.book-body h5 {
+    margin-bottom: 12px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: normal;
+    color: #777;
+}
+
+.book-body .tag {
+    padding: 4px 0;
+    margin-bottom: 8px;
+    text-align: center;
+    font-size: 13px;
+    color: #2f4f1f;
+    background-color: rgba(163, 214, 93, 0.45);
+}
+
+.book-body p {
+    font-size: 12px;
+    line-height: 1.9;
+    color: #666;
+    text-indent: 2em;
+}
+
+.book-meta {
+    float: right;
+    width: 190px;
+    text-align: center;
+    font-size: 12px;
+}
+
+.book-meta .price {
+    margin: 6px 0 10px;
+    font-size: 14px;
+    color: #333;
+}
+
+.book-meta .stock,
+.book-meta .press {
+    line-height: 26px;
+    color: #666;
+}
+
+.book-meta .btn-cart {
+    display: inline-block;
+    margin: 12px 0 10px;
+    padding: 6px 18px;
+    font-size: 12px;
+    color: #fff;
+    background-color: #3f6b28;
+    border-radius: 16px;
+}
+
+.book-meta .btn-cart .icon-cart {
+    margin-right: 4px;
+}
+
+.book-meta .btn-cart:hover {
+    background-color: #8bc734;
+}
+
+.book-meta .stars {
+    font-size: 12px;
+    color: #f5b942;
+}
+
+.book-meta .comment {
+    color: #777;
+}
+
+/* 分页 */
+.pagination {
+    overflow: hidden;
+    margin: 6px 0 18px;
+}
+
+.pagination li {
+    float: left;
+    margin-right: 2px;
+}
+
+.pagination a {
+    display: block;
+    width: 28px;
+    height: 28px;
+    line-height: 28px;
+    text-align: center;
+    font-size: 12px;
+    color: #2f4f1f;
+    background-color: #d9e8bc;
+}
+
+.pagination a:hover,
+.pagination li.current a {
+    color: #fff;
+    background-color: #8bc734;
+}
+
+/* 最近浏览 */
+.recently-viewed {
+    padding: 8px 12px 12px;
+    background-color: #fff;
+}
+
+.recently-viewed > h3 {
+    padding-bottom: 7px;
+    border-bottom: 1px solid #a3d65d;
+    font-size: 14px;
+    color: #2f4f1f;
+}
+
+.recently-viewed ul {
+    overflow: hidden;
+}
+
+.recently-viewed li {
+    position: relative;
+    float: left;
+    width: 25%;
+    padding: 10px 10px 18px;
+    text-align: center;
+}
+
+.recently-viewed li img {
+    display: block;
+    width: 150px;
+    height: 150px;
+    margin: 0 auto;
+    border: 1px solid #f0f0f0;
+}
+
+.recently-viewed li h4 {
+    height: 22px;
+    margin: 8px 0 2px;
+    line-height: 22px;
+    font-size: 13px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.recently-viewed li p {
+    font-size: 12px;
+    line-height: 20px;
+    color: #777;
+}
+
+.recently-viewed li p del {
+    color: #aaa;
+}
+
+/* 最近浏览的角标 */
+.mark {
+    position: absolute;
+    top: 8px;
+    left: 14px;
+    width: 30px;
+    height: 30px;
+    line-height: 30px;
+    text-align: center;
+    font-size: 11px;
+    color: #fff;
+    background-color: #3f6b28;
+    border-radius: 50%;
+    z-index: 3;
+}
+
+.mark-sale {
+    background-color: #e60012;
+}
+
+/* 右侧筛选栏 */
+.filters {
+    float: right;
+    width: 240px;
+    padding: 0 12px 20px;
+}
+
+.filters h4 {
+    margin: 12px 0 6px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #dbe8c6;
+    font-size: 14px;
+    color: #2f4f1f;
+}
+
+.filters li {
+    line-height: 24px;
+    font-size: 12px;
+    color: #444;
+}
+
+.filters input[type="checkbox"] {
+    margin-right: 5px;
+    vertical-align: -2px;
+}
+
+.filters label {
+    cursor: pointer;
+}
+
+.filters label span {
+    color: #999;
+}
+
+.filters .rating .icon-star {
+    margin-right: 1px;
+    font-size: 12px;
+    color: #f5b942;
+}
+
+/* --------------------------------------------------------------------------
+   11. 购物车页（cart1.html）
+   -------------------------------------------------------------------------- */
+.cart-page {
+    padding: 16px 12px 24px;
+    background-color: #f7fbed;
+}
+
+.cart-table {
+    padding: 12px 16px 18px;
+    background-color: #fff;
+}
+
+.cart-table h3 {
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #a3d65d;
+    font-size: 16px;
+    color: #2f4f1f;
+}
+
+.cart-table h3 .icon-cart {
+    margin-right: 6px;
+    color: #8bc734;
+}
+
+.cart-table table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.cart-table th {
+    height: 36px;
+    font-size: 13px;
+    font-weight: normal;
+    color: #fff;
+    background-color: #a3d65d;
+    border: 1px solid #a3d65d;
+}
+
+.cart-table td {
+    padding: 10px;
+    text-align: center;
+    vertical-align: middle;
+    border: 1px solid #dbe8c6;
+}
+
+.cart-table td h4 {
+    font-size: 13px;
+    font-weight: normal;
+    line-height: 1.7;
+    text-align: left;
+}
+
+.cart-table img {
+    width: 80px;
+    height: 80px;
+    border: 1px solid #eee;
+}
+
+.cart-table .total-row {
+    padding: 12px;
+    text-align: right;
+    font-size: 14px;
+    background-color: #f7fbed;
+}
+
+.cart-table .total-row a {
+    display: inline-block;
+    margin-left: 16px;
+    padding: 4px 16px;
+    color: #fff;
+    background-color: #8bc734;
+    border-radius: 14px;
+}
+
+.cart-table .total-row a:hover {
+    background-color: #3f6b28;
+}
+
+/* --------------------------------------------------------------------------
+   12. 客户服务页（contact1.html）
+   -------------------------------------------------------------------------- */
+.contact-page {
+    padding: 16px 12px 24px;
+    background-color: #f7fbed;
+}
+
+.contact-container {
+    padding: 16px 24px 24px;
+    background-color: #fff;
+}
+
+.contact-container h3 {
+    padding-bottom: 8px;
+    border-bottom: 1px solid #a3d65d;
+    font-size: 16px;
+    color: #2f4f1f;
+}
+
+.contact-container h3 .icon-contact {
+    margin-right: 6px;
+    color: #8bc734;
+}
+
+.contact-container .details {
+    margin: 12px 0;
+    font-size: 13px;
+    line-height: 1.9;
+    color: #666;
+    text-indent: 2em;
+}
+
+.contact-form {
+    padding: 14px 20px 18px;
+    border: 1px dashed #a3d65d;
+}
+
+.form-subtitle {
+    padding: 0 6px;
+    font-size: 13px;
+    color: #2f4f1f;
+}
+
+.form-row {
+    margin-bottom: 10px;
+    overflow: hidden;
+}
+
+.form-row label.contact {
+    float: left;
+    width: 90px;
+    margin-right: 10px;
+    line-height: 28px;
+    text-align: right;
+    font-size: 13px;
+}
+
+.form-row label:not(.contact) {
+    float: left;
+    margin-right: 14px;
+    line-height: 28px;
+    font-size: 13px;
+}
+
+.contact-input {
+    float: left;
+    width: 320px;
+    height: 28px;
+    padding: 0 6px;
+    border: 1px solid #ccc;
+}
+
+textarea.contact-input {
+    height: 72px;
+    padding: 4px 6px;
+    resize: vertical;
+}
+
+.form-row-button {
+    padding-top: 6px;
+    text-align: center;
+}
+
+.send {
+    width: 70px;
+    height: 30px;
+    margin: 0 8px;
+    border: 0;
+    color: #fff;
+    background-color: #8bc734;
+    cursor: pointer;
+}
+
+.send:hover {
+    background-color: #3f6b28;
+}
+
+/* ==========================================================================
+   首页布局（教材 10.6，CSS Grid + Flexbox）
+   版心最大 1280px，自适应窗口；颜色沿用现有绿色方案
+   ========================================================================== */
+
+/* 首页版心：教材的 .center 规则 */
+body.home .center {
+    width: 100%;
+    max-width: 1280px;
+    min-width: 320px;
+    margin: 0 auto;
+}
+
+/* 首页图片按教材通用规则填满容器 */
+body.home img {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* 顶部广告 */
+body.home #top-advert {
+    padding-top: 0;
+}
+
+body.home #top-advert a {
+    display: block;
+    line-height: 0;
+}
+
+body.home #top-advert img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* 页眉：5 列网格，logo 1 列，搜索 3 列，购物车 1 列 */
+body.home .full-width {
+    background-color: #a3d65d;
+}
+
+body.home #top {
+    background-color: #a3d65d;
+}
+
+body.home header#page-top {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-rows: 100px;
+    grid-template-areas: "lg sr sr sr cr";
+    height: auto;
+    background-color: transparent;
+    position: relative;
+    z-index: 100;
+}
+
+body.home #logo {
+    grid-area: lg;
+    justify-self: center;
+    align-self: center;
+}
+
+body.home #logo img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+body.home #search {
+    grid-area: sr;
+    justify-self: center;
+    align-self: center;
+    width: 88%;
+    height: 100%;
+}
+
+body.home #search form {
+    display: flex;
+    flex-flow: row nowrap;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+}
+
+body.home #search input[type="search"] {
+    width: 100%;
+    height: 36px;
+    padding: 0 10px;
+    border: 1px solid #fff;
+    background-color: #fff;
+    color: #333;
+}
+
+body.home #search input[type="submit"] {
+    width: 80px;
+    height: 36px;
+    border: 0;
+    color: #fff;
+    background-color: #8bc734;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+body.home #search input[type="submit"]:hover {
+    background-color: #6f9f2c;
+}
+
+body.home #cart {
+    grid-area: cr;
+    justify-self: center;
+    align-self: center;
+    position: relative;
+}
+
+body.home #cart > ul {
+    position: relative;
+}
+
+body.home #cart .cart-head {
+    display: block;
+    position: relative;
+    padding: 0 8px;
+}
+
+body.home #cart .cart-head .icon-cart {
+    font-size: 30px;
+    line-height: 1;
+    color: #2f4f1f;
+}
+
+/* 购物车下拉面板 */
+body.home #dropdown-cart {
+    display: none;
+    position: absolute;
+    top: 48px;
+    right: 0;
+    width: 224px;
+    padding: 10px;
+    background-color: #fff;
+    border: 1px solid #cfe3a5;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+    z-index: 200;
+}
+
+body.home #cart li:hover > #dropdown-cart {
+    display: block;
+}
+
+body.home #dropdown-cart > li {
+    display: flex;
+    flex-flow: row nowrap;
+    padding: 4px 0;
+}
+
+body.home #dropdown-cart .cart-thumb {
+    clear: none;
+    float: none;
+    flex: 0 0 56px;
+    width: auto;
+    margin: 0;
+}
+
+body.home #dropdown-cart .cart-thumb img {
+    display: block;
+    width: 56px;
+    height: 56px;
+    border: 1px solid #eee;
+}
+
+body.home #dropdown-cart .cart-tittle {
+    flex: 1;
+    padding-left: 6px;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+body.home #dropdown-cart .cart-tittle a:hover {
+    color: #6f9f2c;
+}
+
+body.home #dropdown-cart .cart-tittle span {
+    color: #777;
+}
+
+body.home #dropdown-cart #btn-cart {
+    display: block;
+    clear: both;
+    padding-top: 8px;
+    border-top: 1px dashed #ddd;
+    text-align: center;
+}
+
+body.home #dropdown-cart #btn-cart a {
+    display: inline-block;
+    padding: 4px 20px;
+    font-size: 12px;
+    color: #fff;
+    background-color: #8bc734;
+    border-radius: 12px;
+}
+
+body.home #dropdown-cart #btn-cart a:hover {
+    background-color: #3f6b28;
+}
+
+/* 导航菜单 */
+body.home nav {
+    border-top: 1px solid #fff;
+    border-bottom: 1px solid #fff;
+}
+
+/* 主体内容 */
+body.home main.center {
+    width: 100%;
+    max-width: 1280px;
+    padding-bottom: 0;
+    background-color: #f7fbed;
+    overflow: visible;
+}
+
+/* 内容顶部：5 列网格 */
+body.home #main-content-top {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    width: 100%;
+    height: auto;
+    background-color: #f7fbed;
+    position: static;
+    z-index: auto;
+}
+
+/* 图书分类 */
+body.home #classify {
+    padding: 12px 12px 0;
+}
+
+body.home #classify h3 {
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid #dbe8c6;
+    font-size: 14px;
+    color: #2f4f1f;
+}
+
+body.home #classify h3 .icon-classify {
+    margin-right: 6px;
+    font-size: 16px;
+    color: #8bc734;
+}
+
+body.home #classify > ul > li {
+    line-height: 26px;
+    font-size: 13px;
+    color: #3f5c2a;
+}
+
+body.home #classify ul ul {
+    display: flex;
+    flex-flow: row wrap;
+}
+
+body.home #classify ul ul li {
+    margin: 2px;
+}
+
+body.home #classify ul ul a {
+    font-size: 12px;
+}
+
+body.home #classify a:hover {
+    color: #8bc734;
+}
+
+/* 横幅广告：占 3 列 */
+body.home #banner {
+    grid-column-end: span 3;
+    float: none;
+    width: auto;
+    margin: 0 1px;
+    position: relative;
+}
+
+body.home #banner dl {
+    display: flex;
+    flex-flow: column;
+    padding-bottom: 0;
+}
+
+body.home #banner dt {
+    position: static;
+    order: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 30px;
+    line-height: 30px;
+}
+
+body.home #banner dd {
+    margin: 0;
+    line-height: 0;
+}
+
+body.home #banner dd img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* 用户信息与叮叮快报 */
+body.home #user-news {
+    background-color: #f7fbed;
+}
+
+body.home #user {
+    display: flex;
+    flex-flow: column wrap;
+    align-items: center;
+    justify-content: space-evenly;
+    margin-bottom: 12px;
+    padding: 10px 12px 0;
+}
+
+body.home #date-time {
+    align-self: flex-end;
+    font-size: 12px;
+    color: #777;
+}
+
+body.home #user h3 {
+    align-self: flex-start;
+    margin-top: 4px;
+    font-size: 14px;
+    color: #2f4f1f;
+}
+
+body.home #user > div {
+    line-height: 28px;
+    text-align: center;
+}
+
+body.home #user .login {
+    color: #4a7a1f;
+}
+
+body.home #user .login:hover {
+    color: #8bc734;
+}
+
+body.home #btn-new,
+body.home #btn-vip {
+    display: inline-block;
+    margin: 3px 2px 0;
+    padding: 1px 12px;
+    font-size: 12px;
+    line-height: 20px;
+    color: #fff;
+    background-color: #e64a3b;
+    border-radius: 10px;
+}
+
+body.home #btn-new:hover,
+body.home #btn-vip:hover {
+    background-color: #c93022;
+}
+
+body.home #news {
+    padding: 0 12px 12px;
+}
+
+body.home #news h4 {
+    height: 26px;
+    line-height: 26px;
+    margin: 12px 0 6px;
+    text-align: center;
+    font-size: 13px;
+    color: #fff;
+    background-color: #a3d65d;
+}
+
+body.home #news ul li {
+    height: 22px;
+    line-height: 22px;
+    padding-left: 10px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    background: url("../images/bullet.png") no-repeat left center;
+}
+
+body.home #news ul li a {
+    color: #3f5c2a;
+}
+
+body.home #news ul li a:hover {
+    color: #8bc734;
+}
+
+/* 主要内容：左侧 4 份，右侧边栏 1 份 */
+body.home #main-content {
+    display: flex;
+    flex-flow: row wrap;
+    margin: 1px 0 0;
+}
+
+body.home #main-content-left {
+    flex: 4;
+    margin-right: 1px;
+    padding: 12px;
+}
+
+body.home aside {
+    flex: 1;
+    padding: 12px;
+}
+
+/* 栏目标题条 */
+body.home .title {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    height: 38px;
+    margin: 0 -12px 10px;
+    padding: 6px 12px 1px;
+    border-bottom: 1px solid #a3d65d;
+    background-color: #f7fbed;
+}
+
+body.home .title h3 {
+    font-size: 16px;
+    line-height: 32px;
+    color: #2f4f1f;
+}
+
+body.home .title h3 [class^="icon-"] {
+    margin-right: 6px;
+    font-size: 20px;
+    color: #8bc734;
+}
+
+body.home .title > a {
+    position: relative;
+    width: 108px;
+    height: 28px;
+    margin-top: 2px;
+    line-height: 28px;
+    text-align: center;
+    font-size: 12px;
+    color: #fff;
+    background-color: #a3d65d;
+    overflow: hidden;
+}
+
+body.home .title > a:hover {
+    background-color: #6f9f2c;
+}
+
+body.home .title-cover {
+    display: block;
+    position: absolute;
+    left: 0;
+    top: -100%;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(63, 107, 40, 0.35);
+    transition: top 0.3s linear;
+}
+
+body.home .title > a:hover .title-cover {
+    top: 0;
+}
+
+/* 书目区 */
+body.home .content {
+    display: flex;
+    flex-flow: row nowrap;
+    margin: 0 -12px 10px;
+    padding: 10px 12px 8px;
+    background-color: #fff;
+}
+
+body.home .content-item {
+    position: relative;
+    flex: 1;
+    box-sizing: border-box;
+    padding: 0 2px;
+}
+
+body.home .recommend-description,
+body.home .new-description,
+body.home .description {
+    display: flex;
+    flex-flow: column;
+    align-items: center;
+    height: 100%;
+    position: relative;
+}
+
+body.home .recommend-description > a:first-child,
+body.home .new-description > a:first-child,
+body.home .description > a:first-child {
+    display: block;
+    width: 100%;
+}
+
+body.home .recommend-description > a:first-child img,
+body.home .new-description > a:first-child img,
+body.home .description > a:first-child img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid #f0f0f0;
+    background-color: #fff;
+}
+
+body.home .recommend-description h3,
+body.home .new-description h3,
+body.home .description h3 {
+    width: 100%;
+    margin: 8px 0 4px;
+    text-align: center;
+    font-size: 13px;
+    line-height: 20px;
+    color: #333;
+}
+
+body.home .recommend-description h3 a:hover,
+body.home .new-description h3 a:hover,
+body.home .description h3 a:hover {
+    color: #6f9f2c;
+}
+
+body.home .recommend-description > span,
+body.home .new-description > span,
+body.home .description > span {
+    align-self: flex-start;
+    font-size: 12px;
+    line-height: 20px;
+    color: #777;
+}
+
+body.home .description > span del {
+    color: #aaa;
+}
+
+/* 单品购物车按钮 */
+body.home .main-content-cart {
+    position: static;
+    flex: 0 0 auto;
+    align-self: flex-end;
+    width: auto;
+    height: auto;
+    padding: 6px 0 6px 6px;
+    line-height: 1;
+    text-align: center;
+    background-color: hsla(85, 55%, 50%, 0.4);
+    border-radius: 50%;
+}
+
+body.home .main-content-cart .icon-cart {
+    font-size: 1rem;
+    color: #fff;
+}
+
+body.home .main-content-cart:hover {
+    background-color: hsl(150, 40%, 30%);
+}
+
+body.home .main-content-cart:hover .icon-cart {
+    color: #fff;
+}
+
+/* 编辑推荐文字 */
+body.home .description-text {
+    width: 100%;
+    margin-top: 6px;
+}
+
+body.home .description-text p {
+    padding: 0 2px;
+    font-size: 12px;
+    line-height: 1.8;
+    color: #666;
+    text-indent: 2em;
+}
+
+/* 新书与促销角标 */
+body.home .mark,
+body.home .mark1 {
+    position: absolute;
+    top: 8px;
+    left: 10px;
+    width: 32px;
+    height: 32px;
+    line-height: 32px;
+    text-align: center;
+    font-size: 12px;
+    color: #fff;
+    border-radius: 50%;
+    z-index: 3;
+}
+
+body.home .mark {
+    background-color: #3f6b28;
+}
+
+body.home .mark1 {
+    font-size: 11px;
+    background-color: #e60012;
+}
+
+/* 右侧边栏 */
+body.home aside section {
+    margin-bottom: 20px;
+}
+
+body.home aside .title {
+    height: auto;
+    margin: 0 0 8px;
+    padding: 0 0 7px;
+    border-bottom: 1px solid #a3d65d;
+    background-color: transparent;
+}
+
+body.home aside .title h3 {
+    font-size: 14px;
+    line-height: 24px;
+}
+
+body.home #best-selling {
+    counter-reset: listxh;
+    margin-bottom: 10px;
+}
+
+body.home #best-selling ul {
+    margin-top: 1rem;
+}
+
+body.home #best-selling li {
+    counter-increment: listxh;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    margin-top: 8px;
+    border-bottom: 1px dashed #ccc;
+    max-width: 230px;
+    font-size: 14px;
+    line-height: 22px;
+}
+
+body.home #best-selling li::before {
+    content: counter(listxh);
+    float: left;
+    margin-right: 5px;
+    padding: 2px 6px;
+    vertical-align: top;
+    background-color: hsl(85, 55%, 50%);
+    color: #fff;
+}
+
+body.home #best-selling li:hover {
+    text-shadow: 1px 4px 4px hsl(85, 55%, 50%);
+    white-space: normal;
+}
+
+body.home #best-selling li:hover .selling {
+    display: none;
+}
+
+body.home #best-selling li:hover .curr {
+    display: block;
+}
+
+body.home #best-selling .curr {
+    display: none;
+}
+
+body.home #best-selling .curr a {
+    display: block;
+    color: #000;
+    font-size: 1rem;
+}
+
+body.home #best-selling .p-img {
+    float: left;
+    width: 80px;
+}
+
+body.home #best-selling .p-img img {
+    display: block;
+    width: 80px;
+    height: 80px;
+    border: 1px solid #eee;
+}
+
+body.home #best-selling .p-name {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #000;
+    white-space: normal;
+}
+
+body.home #best-selling .p-name strong {
+    color: hsl(0, 100%, 50%);
+    font-size: 1rem;
+}
+
+body.home #best-selling .p-name del {
+    font-size: 1rem;
+    color: #999;
+}
+
+body.home #partner li {
+    line-height: 24px;
+    font-size: 12px;
+}
+
+body.home #partner li a {
+    color: #4a5a3a;
+}
+
+body.home #partner li a:hover {
+    color: #6f9f2c;
+}
+
+body.home #about .content {
+    display: flex;
+    flex-flow: row wrap;
+    margin: 0;
+    padding: 0;
+    background-color: transparent;
+}
+
+body.home #about img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid #e5efd7;
+}
+
+body.home #about p {
+    margin-top: 6px;
+    font-size: 12px;
+    line-height: 1.8;
+    color: #666;
+}
+
+/* 页脚 */
+body.home .full-width footer.center {
+    display: flex;
+    flex-flow: row wrap;
+    align-items: flex-start;
+    min-height: 100px;
+    margin: 0 auto;
+    padding: 20px 0 12px;
+}
+
+body.home footer .col {
+    flex: 1;
+    display: flex;
+    flex-flow: column;
+    align-items: center;
+}
+
+body.home footer .col h4 {
+    font-size: 13px;
+    line-height: 26px;
+    color: #2f4f1f;
+}
+
+body.home footer .col ul li {
+    line-height: 24px;
+    font-size: 12px;
+}
+
+body.home footer .col ul li a {
+    color: #3f5c2a;
+}
+
+body.home footer .col ul li a:hover {
+    color: #fff;
+}
+
+/* 版权信息 */
+body.home #copyright {
+    display: flex;
+    flex-flow: column;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 0;
+    background-color: #f7fbed;
+    font-size: 12px;
+    color: #777;
+}
+
+body.home #copyright > div {
+    line-height: 22px;
+}
+
+body.home #copyright a {
+    color: #4a7a1f;
+}
+
+body.home #copyright a:hover {
+    color: #8bc734;
+}
+
+body.home #copyright img {
+    width: 80px;
+    height: auto;
+    vertical-align: middle;
+}
+
+body.home #copyright address {
+    font-style: normal;
+    line-height: 22px;
+}
+
+/* ==========================================================================
+   首页外观样式（教材 11.6）
+   文本、页眉、内容、边栏与版权的颜色和尺寸
+   ========================================================================== */
+
+/* 1. 文本 */
+body.home * {
+    font-family: "微软雅黑", sans-serif;
+    color: hsl(150, 40%, 25%);
+    list-style-type: none;
+}
+
+body.home p {
+    text-indent: 2rem;
+}
+
+body.home .description-text p {
+    text-indent: 2rem;
+}
+
+/* 2. 页眉 */
+body.home #sticky {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    width: 100%;
+}
+
+body.home .full-width {
+    background-color: hsl(85, 60%, 60%);
+}
+
+body.home #search {
+    width: 80%;
+    min-width: 320px;
+    height: 100%;
+}
+
+body.home #search form {
+    display: flex;
+    flex-flow: row nowrap;
+    height: 100%;
+    justify-content: center;
+    align-items: center;
+}
+
+body.home #search input[type="search"] {
+    width: 100%;
+    height: 40%;
+    border: 1px solid #fff;
+    background-color: #fff;
+    font-size: 1.1rem;
+}
+
+body.home #search input[type="submit"] {
+    width: auto;
+    height: 40%;
+    padding: 0 18px;
+    border: 1px solid #fff;
+    background-color: hsl(85, 55%, 50%);
+    color: hsl(40, 95%, 70%);
+    font-size: 1.1rem;
+}
+
+body.home nav {
+    background-color: hsl(85, 80%, 90%);
+}
+
+body.home nav > ul > li > a:hover,
+body.home nav > ul > li.current > a {
+    color: #fff;
+}
+
+body.home nav ul ul a:hover {
+    color: #fff;
+}
+
+/* 3. 内容 */
+body.home main.center {
+    background-color: #fff;
+}
+
+body.home #main-content-top {
+    background-color: transparent;
+}
+
+body.home #classify,
+body.home #banner,
+body.home #user-news,
+body.home #main-content-left,
+body.home aside,
+body.home #copyright {
+    background-color: hsla(85, 60%, 60%, 0.1);
+}
+
+/* 横幅圆点 */
+body.home #banner dl {
+    display: flex;
+    flex-flow: column;
+}
+
+body.home #banner dt {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    order: 1;
+}
+
+body.home #banner dt a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 24px;
+    height: 24px;
+    margin: 0 5px;
+    padding: 0 0 1px 0;
+    border-radius: 50%;
+    background-color: hsl(85, 55%, 50%);
+    color: #fff;
+    font-size: 0.8rem;
+    text-decoration: none;
+}
+
+body.home #banner dt a.active {
+    background-color: hsl(150, 40%, 30%);
+}
+
+/* 用户信息与叮叮快报 */
+body.home #user-news {
+    padding: 12px;
+}
+
+body.home #user {
+    padding: 0;
+    margin-bottom: 12px;
+}
+
+body.home #user > div {
+    line-height: 3rem;
+}
+
+body.home #date-time {
+    font-size: 0.9rem;
+}
+
+body.home #user #btn-new,
+body.home #user #btn-vip {
+    margin: 0;
+    padding: 3px 12px;
+    border-radius: 50%;
+    background-color: hsl(0, 100%, 50%);
+    color: #fff;
+    font-size: 0.8rem;
+}
+
+body.home #news {
+    padding: 0;
+}
+
+body.home #news h4 {
+    height: auto;
+    padding: 3px 0;
+    margin: 12px 0;
+    line-height: 1.5;
+    text-align: center;
+    background-color: hsl(85, 55%, 50%);
+    color: #fff;
+}
+
+body.home #news ul li {
+    height: 22px;
+    max-width: 240px;
+    padding-left: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    list-style-image: url("../images/bullet.png");
+    list-style-position: inside;
+    background: none;
+}
+
+/* 角标 */
+body.home .mark,
+body.home .mark1 {
+    top: 5px;
+    left: 5px;
+    width: auto;
+    height: auto;
+    min-width: 36px;
+    min-height: 35px;
+    padding-top: 6px;
+    padding-left: 2px;
+    border-radius: 50%;
+    box-sizing: border-box;
+    font-size: 1rem;
+    line-height: 1.5;
+    text-align: center;
+    color: #fff;
+    z-index: 1;
+}
+
+body.home .mark {
+    background-color: hsl(150, 40%, 30%);
+}
+
+body.home .mark1 {
+    background-color: hsl(0, 100%, 50%);
+}
+
+/* 书目信息 */
+body.home .description,
+body.home .recommend-description,
+body.home .new-description {
+    display: flex;
+    flex-flow: column;
+    align-items: center;
+    position: relative;
+    box-sizing: border-box;
+    padding: 5px;
+}
+
+body.home .description h3,
+body.home .recommend-description h3,
+body.home .new-description h3 {
+    margin: 10px 0;
+    text-align: center;
+    color: hsl(150, 40%, 25%);
+}
+
+body.home .description span,
+body.home .recommend-description span,
+body.home .new-description span {
+    align-self: flex-start;
+}
+
+/* 版权 */
+body.home #copyright {
+    padding: 18px 0;
+    background-color: hsla(85, 60%, 60%, 0.1);
+}
+
+/* ==========================================================================
+   首页超链接伪类（教材 12.5）
+   ========================================================================== */
+
+/* 通用超链接伪类 */
+body.home a {
+    text-decoration: none;
+}
+
+body.home a:hover {
+    color: hsl(85, 55%, 50%);
+}
+
+body.home .title > a:hover {
+    color: #fff;
+}
+
+/* 图书分类和合作伙伴超链接伪类 */
+body.home #partner {
+    margin: 20px 0;
+}
+
+body.home #classify li a,
+body.home #partner li a {
+    color: hsl(150, 40%, 30%);
+    text-decoration: none;
+}
+
+body.home #classify a:hover,
+body.home #partner a:hover {
+    color: hsl(85, 55%, 50%);
+    text-decoration: none;
+}
+
+body.home #classify ul {
+    margin: 0.4rem;
+}
+
+/* 响应式：窄屏时 2 列/1 列排列 */
+@media screen and (max-width: 720px) {
+    body.home header#page-top {
+        grid-template-columns: repeat(5, 1fr);
+        grid-template-rows: 100px 70px;
+        grid-template-areas: "lg lg lg cr cr" "sr sr sr sr sr";
+    }
+
+    body.home #search {
+        width: 100%;
+    }
+
+    body.home #search input[type="search"],
+    body.home #search input[type="submit"] {
+        height: 100%;
+    }
+
+    body.home #main-content-top {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: repeat(2, minmax(50px, auto));
+    }
+
+    body.home #classify {
+        grid-row: 1;
+        grid-column: 1;
+    }
+
+    body.home #user-news {
+        grid-row: 1;
+        grid-column: 2;
+    }
+
+    body.home #banner {
+        grid-row: 2;
+        grid-column: 1 / 3;
+    }
+
+    body.home .content {
+        flex-flow: row wrap;
+    }
+
+    body.home .content-item {
+        flex: 0 0 50%;
+    }
+}
+
+@media screen and (max-width: 360px) {
+    body.home #top-advert {
+        display: none;
+    }
+
+    body.home #sticky {
+        position: relative;
+    }
+
+    body.home header#page-top {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+        grid-template-areas: "lg" "cr" "sr";
+    }
+
+    body.home #main-content-top {
+        grid-template-columns: 1fr;
+        grid-template-rows: repeat(3, minmax(50px, auto));
+    }
+
+    body.home #classify {
+        grid-row: 1;
+        grid-column: 1;
+    }
+
+    body.home #user-news {
+        grid-row: 2;
+        grid-column: 1;
+    }
+
+    body.home #banner {
+        grid-row: 3;
+        grid-column: 1;
+    }
+
+    body.home .content-item {
+        flex: 0 0 100%;
+    }
+
+    body.home nav ul a {
+        font-size: 100%;
+    }
+
+    body.home #copyright {
+        text-align: center;
+    }
+}
+
+@media screen and (max-width: 320px) {
+    body.home nav ul a {
+        font-size: 95%;
+    }
+}
+
+/* ==========================================================================
+   首页变换、过渡和动画（教材 13.4）
+   ========================================================================== */
+
+/* 1. 页眉购物车 */
+body.home #cart .cart-head .icon-cart {
+    font-size: 2rem;
+    margin: 5px 0;
+}
+
+body.home #cart .cart-head {
+    text-decoration: none;
+}
+
+body.home #cart .cart-head sup {
+    color: hsl(0, 100%, 50%);
+    background-color: #fff;
+    border-radius: 50%;
+    padding: 1px 6px 2px 5px;
+}
+
+body.home #cart .cart-head:hover sup {
+    color: hsl(150, 40%, 30%);
+}
+
+body.home #dropdown-cart {
+    display: none;
+    position: absolute;
+    z-index: 100;
+    left: -175%;
+    top: 160%;
+    right: auto;
+    width: 400%;
+    min-width: 180px;
+    max-width: 200px;
+    padding: 10px 0;
+    background-color: #fff;
+    border: 1px solid hsl(85, 55%, 50%);
+    font-size: 1rem;
+}
+
+body.home #cart li:hover > #dropdown-cart {
+    display: block;
+}
+
+body.home #dropdown-cart > li {
+    display: flex;
+    flex-flow: row nowrap;
+    padding: 0 6px;
+}
+
+body.home #dropdown-cart .cart-thumb {
+    flex: 1;
+}
+
+body.home #dropdown-cart .cart-tittle {
+    flex: 2;
+    font-size: 1rem;
+}
+
+body.home #dropdown-cart #btn-cart {
+    display: flex;
+    justify-content: center;
+}
+
+body.home #dropdown-cart #btn-cart a {
+    padding: 6px 12px;
+    font-size: 0.8rem;
+    color: #fff;
+    background-color: hsl(85, 55%, 50%);
+    border-radius: 100%;
+    transition: background-color linear 0.5s;
+}
+
+body.home #dropdown-cart #btn-cart a:hover {
+    background-color: hsl(0, 100%, 50%);
+}
+
+/* 2. 过渡 */
+body.home nav ul a {
+    transition: background-color 0.5s linear;
+}
+
+body.home #user #btn-new,
+body.home #user #btn-vip {
+    transition: background-color linear 0.5s;
+}
+
+body.home #user #btn-new:hover,
+body.home #user #btn-vip:hover {
+    background-color: hsl(85, 55%, 50%);
+}
+
+body.home .main-content-cart {
+    transition: background-color linear 0.5s;
+}
+
+body.home #best-selling li {
+    transition: text-shadow 1s linear;
+}
+
+/* 3. 本周推荐动画：悬停翻转显示编辑推荐文字 */
+body.home .recommend-description {
+    perspective: 800px;
+}
+
+body.home .recommend-description .description-text {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    position: absolute;
+    z-index: -1;
+    visibility: hidden;
+    transition: background linear 1s, transform linear 1s;
+    transform-origin: center bottom;
+    transform: rotateX(90deg);
+}
+
+body.home .recommend-description .description-text p {
+    padding: 18px 12px 18px 14px;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: #fff;
+}
+
+body.home .recommend-description:hover img {
+    visibility: hidden;
+}
+
+body.home .recommend-description:hover .description-text {
+    visibility: visible;
+    background-color: hsl(85, 55%, 50%);
+    transform: rotateX(0deg);
+}
+
+/* 4. 最近新书翻转与最近促销边框 */
+body.home .new-description {
+    perspective: 800px;
+}
+
+body.home .new-description:hover img {
+    transform: rotateY(360deg);
+    transition: 2s;
+}
+
+body.home .description:hover {
+    border: 1px solid hsl(85, 55%, 50%);
+}
+
+/* 5. “查看更多”按钮背景滑动 */
+body.home .title-cover {
+    position: absolute;
+    top: -100%;
+    width: 100%;
+    height: 100%;
+    background-color: hsla(150, 40%, 30%, 0.2);
+    transition: none;
+}
+
+body.home .title > a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: auto;
+    min-width: 120px;
+    height: 30px;
+    padding-bottom: 2px;
+    position: relative;
+    overflow: hidden;
+    color: #fff;
+    background-color: hsl(85, 55%, 50%);
+}
+
+body.home .title > a:hover {
+    background-color: hsl(85, 55%, 50%);
+}
+
+body.home .title > a:hover .title-cover {
+    top: -100%;
+    transition: 0.5s linear;
+    transform: translateY(100%);
+}
+

@@ -1,0 +1,550 @@
+
+
+/* ==========================================================================
+   第 14 章 模板页面样式（category / ebook / contact / about / details / cart）
+   ========================================================================== */
+
+/* 面包屑 */
+.crumb-nav {
+    font-size: 1rem;
+    margin: 1px 0;
+    padding: 6px 12px;
+    background-color: hsla(85, 60%, 60%, 0.1);
+}
+
+.crumb-nav a {
+    font-size: 1rem;
+    color: hsl(150, 40%, 30%);
+    text-decoration: none;
+}
+
+.crumb-nav a:hover {
+    color: hsl(85, 55%, 50%);
+}
+
+/* 图书分类 */
+body.category .short {
+    padding: 8px 12px;
+    background-color: #fff;
+}
+
+body.category .short h3 {
+    margin: 6px 0;
+}
+
+body.category .short ul {
+    display: flex;
+    flex-flow: row nowrap;
+    align-items: center;
+}
+
+body.category .short ul li {
+    padding: 6px 12px;
+}
+
+body.category .short .selectpicker {
+    height: 30px;
+    border: 1px solid hsl(85, 55%, 50%);
+    color: hsl(150, 40%, 30%);
+}
+
+body.category .list {
+    margin: 6px 0;
+}
+
+body.category .book {
+    float: none;
+    width: auto;
+    display: flex;
+    flex-flow: row wrap;
+    margin: 6px 0;
+    padding: 12px;
+    background-color: #fff;
+    border: 1px solid hsl(85, 55%, 50%);
+}
+
+body.category .book-left {
+    flex: 1;
+    width: auto;
+}
+
+body.category .book-left img {
+    display: block;
+    width: 100%;
+}
+
+body.category .book-body {
+    flex: 2;
+    width: auto;
+    display: flex;
+    flex-flow: row wrap;
+}
+
+body.category .coll {
+    flex: 2;
+    display: flex;
+    flex-flow: column;
+    height: 100%;
+    margin: 0 12px;
+}
+
+body.category .coll h3,
+body.category .coll h4,
+body.category .coll h5 {
+    text-align: center;
+    margin-bottom: 18px;
+}
+
+body.category .coll h4 {
+    padding: 6px;
+    color: hsl(150, 40%, 30%);
+    background-color: hsla(85, 55%, 50%, 0.4);
+}
+
+body.category .coll p {
+    line-height: 1.8;
+    color: #555;
+}
+
+body.category .coll2 {
+    flex: 1;
+    display: flex;
+    flex-flow: column;
+    justify-content: space-around;
+    align-items: center;
+}
+
+body.category .coll2 .price {
+    color: hsl(0, 100%, 50%);
+}
+
+body.category .coll2 .btn-cart {
+    display: inline-block;
+    padding: 6px 12px;
+    color: #fff;
+    background-color: hsl(150, 40%, 30%);
+    border-radius: 20px;
+    text-decoration: none;
+}
+
+body.category .coll2 .btn-cart .icon-cart {
+    color: #fff;
+}
+
+body.category .icon-star {
+    font-size: 1rem;
+    color: hsl(40, 95%, 70%);
+}
+
+body.category .pagination {
+    display: flex;
+    flex-flow: row nowrap;
+    margin: 6px 0;
+}
+
+body.category .pagination li {
+    width: 30px;
+    height: 30px;
+    margin: 1px;
+    background-color: hsl(85, 55%, 50%);
+}
+
+body.category .pagination li a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: #fff;
+}
+
+body.category #browser {
+    margin-top: 18px;
+}
+
+body.category #browser > h3 {
+    margin: 12px 0;
+}
+
+body.category .checkbox,
+body.category .rating {
+    margin: 12px;
+}
+
+body.category .checkbox li,
+body.category .rating li {
+    margin: 6px 0;
+}
+
+body.category .checkbox label span {
+    color: #888;
+}
+
+body.category .rating a {
+    color: hsl(150, 40%, 30%);
+}
+
+body.category .styled:checked {
+    outline: hsl(85, 55%, 50%) solid 1px;
+}
+
+body.category .styled:checked + label {
+    color: hsl(85, 55%, 50%);
+}
+
+/* 电子书 */
+body.ebook .list ul {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+}
+
+body.ebook .list ul li {
+    margin: 6px;
+    background-color: #fff;
+    border: 1px solid hsl(85, 55%, 50%);
+}
+
+body.ebook .list ul li a {
+    display: block;
+}
+
+body.ebook .list ul li img {
+    display: block;
+    width: 100%;
+}
+
+body.ebook #ulcart {
+    display: grid;
+    margin: 12px 6px;
+    background-color: #fff;
+}
+
+body.ebook #ulcart > div {
+    justify-self: center;
+    font-size: 2rem;
+    color: hsl(85, 55%, 50%);
+}
+
+body.ebook #ulcart ul {
+    margin-top: 6px;
+}
+
+body.ebook .list-title {
+    display: flex;
+    flex-flow: row nowrap;
+    background-color: hsl(85, 55%, 50%);
+}
+
+body.ebook .list-title span {
+    flex: 1;
+    padding: 6px;
+    color: #fff;
+    text-align: center;
+}
+
+body.ebook .list-record {
+    display: flex;
+    flex-flow: row nowrap;
+}
+
+body.ebook .list-record span {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 1px;
+    color: hsl(85, 55%, 50%);
+    border: 1px solid hsl(85, 55%, 50%);
+}
+
+/* 客户服务 */
+body.contact .contacts {
+    margin-top: 1rem;
+    padding: 12px;
+    background-color: #fff;
+}
+
+body.contact .contacts p {
+    padding: 10px;
+    line-height: 1.8;
+}
+
+body.contact .contact-form {
+    margin: 0 10px;
+    font-size: 1.1rem;
+    border: 1px dashed hsl(85, 55%, 50%);
+}
+
+body.contact .form-subtitle {
+    padding: 2px 5px;
+    color: #fff;
+    background-color: hsl(85, 55%, 50%);
+}
+
+body.contact .form-row {
+    padding: 2px 10px;
+    font-size: 1rem;
+}
+
+body.contact .contact-input {
+    width: 300px;
+    border: 1px solid hsl(0, 0%, 80%);
+}
+
+body.contact .form-row-button {
+    margin: 5px;
+}
+
+body.contact .send {
+    width: 60px;
+    height: 30px;
+    font-size: 1rem;
+    color: #fff;
+    text-align: center;
+    background-color: hsl(85, 55%, 50%);
+    border: 0;
+    cursor: pointer;
+}
+
+body.contact #message {
+    visibility: hidden;
+}
+
+body.contact #submitmessage {
+    padding: 12px;
+    font-size: 1rem;
+}
+
+/* 关于我们 */
+body.about #about-img {
+    margin-bottom: 12px;
+}
+
+body.about #about-img img {
+    display: block;
+    width: 100%;
+}
+
+body.about #advantage div {
+    display: flex;
+    flex-flow: row wrap;
+    align-items: center;
+    margin: 12px 6px;
+}
+
+body.about #advantage div h4 {
+    flex: 1;
+}
+
+body.about #advantage div meter {
+    flex: 5;
+}
+
+body.about #team {
+    display: flex;
+    flex-flow: row wrap;
+}
+
+body.about #team div {
+    width: 25%;
+    display: flex;
+    flex-flow: column nowrap;
+    align-items: center;
+    justify-content: center;
+}
+
+body.about #team img {
+    display: block;
+    max-width: 100%;
+}
+
+/* 详细内容 */
+body.details .title-bar {
+    display: flex;
+    flex-flow: row wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 8px 0;
+}
+
+body.details .title-bar a {
+    color: hsl(150, 40%, 30%);
+}
+
+body.details .information {
+    display: flex;
+    flex-flow: row wrap;
+    margin: 12px;
+    padding: 12px;
+    background-color: #fff;
+}
+
+body.details .information-cover {
+    flex: 1;
+    margin-right: 12px;
+}
+
+body.details .information-cover img {
+    display: block;
+    width: 100%;
+}
+
+body.details .information-title {
+    flex: 2;
+}
+
+body.details .information-title h3 {
+    margin: 12px;
+    text-align: center;
+}
+
+body.details .information-title li {
+    margin: 12px;
+}
+
+body.details .information-title div {
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: center;
+}
+
+body.details .information-content p {
+    margin: 12px 0;
+    padding: 12px;
+    line-height: 1.8;
+    border: 1px solid hsl(85, 55%, 40%);
+    border-radius: 6px;
+}
+
+body.details .information-content div {
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: space-between;
+}
+
+body.details .read {
+    display: block;
+    padding: 6px 36px;
+    color: #fff;
+    text-align: center;
+    background-color: hsl(85, 55%, 50%);
+    border-radius: 10px;
+}
+
+body.details .read:hover {
+    color: #fff;
+}
+
+body.details .information-context h4 {
+    margin: 12px 0;
+}
+
+body.details .information-context > div {
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: space-between;
+}
+
+/* 购物车 */
+body.cart .cart-table {
+    padding: 12px;
+    background-color: #fff;
+}
+
+body.cart .cart-table h3 {
+    margin: 1rem 0;
+}
+
+body.cart .cart-table table {
+    width: 100%;
+    margin: 10px 0;
+    font-size: 1.2rem;
+    border-collapse: collapse;
+}
+
+body.cart .cart-table tr,
+body.cart .cart-table td {
+    border: 1px solid hsl(85, 55%, 50%);
+}
+
+body.cart .cart-table td h4 {
+    font-size: 1rem;
+}
+
+body.cart .cart-table img {
+    width: 60px;
+    height: 60px;
+}
+
+body.cart .cart-table td:first-child {
+    text-align: center;
+}
+
+body.cart .cart-table td:nth-child(3),
+body.cart .cart-table td:nth-child(4),
+body.cart .cart-table td:nth-child(5) {
+    padding-right: 5px;
+    text-align: right;
+}
+
+body.cart .cart-table tr:last-child a {
+    margin-left: 20px;
+    font-size: 1.1rem;
+    text-decoration: none;
+}
+
+body.cart .cart-table tr:last-child a:hover {
+    color: hsl(85, 55%, 50%);
+}
+
+body.cart .cart-table tr:first-child,
+body.cart .cart-table tr:last-child {
+    line-height: 40px;
+    text-align: center;
+}
+
+/* 页面 360 像素适配 */
+@media screen and (max-width: 720px) {
+    body.category .book-body {
+        flex-flow: column wrap;
+    }
+
+    body.category .book-left img {
+        height: 50%;
+    }
+
+    body.details .information {
+        flex-flow: column wrap;
+    }
+
+    body.ebook .list ul {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media screen and (max-width: 360px) {
+    body.category .book {
+        flex-flow: column wrap;
+    }
+
+    body.ebook .list ul {
+        grid-template-columns: 1fr;
+    }
+
+    body.ebook #main-content {
+        flex-flow: column wrap;
+    }
+
+    body.about #team div {
+        width: 50%;
+    }
+
+    body.category #main-content-top,
+    body.ebook #main-content-top,
+    body.contact #main-content-top,
+    body.about #main-content-top,
+    body.details #main-content-top,
+    body.cart #main-content-top {
+        display: none;
+    }
+}
