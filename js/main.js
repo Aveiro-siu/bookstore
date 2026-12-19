@@ -37,48 +37,42 @@
     window.setInterval(showTime, 1000); // 每秒刷新，时间动态走动
 })();
 
-/* 首页横幅轮播：5 个编号对应 5 张广告图
-   1 号 Web 前端设计，2 号 Vue，3 号 Python 基础教程，
-   4 号科技创造思维，5 号万物更新 */
+/* 首页图片轮播广告（教材 19.9） */
 (function () {
-    var total = 5;
-    var current = 1;
-    var timer = null;
-    var image = document.getElementById('b-ad');
-    var dots = document.querySelectorAll('#banner dt a');
-
-    if (!image || dots.length === 0) {
+    const image = document.getElementById('b-ad');
+    const dots = document.querySelectorAll('#banner dt a');
+    if (!image || dots.length < 2) {
         return;
     }
 
-    function showSlide(number) {
-        if (number < 1 || number > total) {
-            return;
-        }
-        current = number;
-        image.src = 'images/b-ad' + number + '.jpg';
-        for (var i = 0; i < dots.length; i++) {
-            dots[i].className = (i + 1 === number) ? 'active' : '';
+    // 首页已显示第 1 张，下一次从第 2 张开始。
+    let count = 2;
+    let carouselID = window.setInterval(carousel, 2000);
+
+    function carousel() {
+        changebgcolor(count);
+        count = count === dots.length ? 1 : count + 1;
+    }
+
+    // 自动轮播和点击编号共用同一套图片、背景色切换逻辑。
+    function changebgcolor(num) {
+        image.src = `images/b-ad${num}.jpg`;
+        image.alt = dots[num - 1].title;
+        for (let i = 0; i < dots.length; i++) {
+            const active = i + 1 === num;
+            dots[i].classList.toggle('active', active);
+            dots[i].setAttribute('aria-current', String(active));
         }
     }
 
-    function startCarousel() {
-        if (timer) {
-            window.clearInterval(timer);
-        }
-        timer = window.setInterval(function () {
-            showSlide(current === total ? 1 : current + 1);
-        }, 2000);
-    }
-
-    for (var i = 0; i < dots.length; i++) {
+    for (let i = 0; i < dots.length; i++) {
         dots[i].addEventListener('click', function (event) {
             event.preventDefault();
-            showSlide(parseInt(this.id.replace('a', ''), 10));
-            startCarousel();
-        }, false);
+            count = i + 1;
+            carousel();
+            // 手动选择后完整展示 2 秒，再继续轮播。
+            window.clearInterval(carouselID);
+            carouselID = window.setInterval(carousel, 2000);
+        });
     }
-
-    showSlide(1);
-    startCarousel();
 })();
