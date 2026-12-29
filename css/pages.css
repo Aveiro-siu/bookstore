@@ -328,6 +328,10 @@ body.ebook #ulcart {
 }
 
 /* 客户服务 */
+body.contact #main-content-left {
+    min-width: 0;
+}
+
 body.contact .contacts {
     margin-top: 1rem;
     padding: 12px;
@@ -341,48 +345,134 @@ body.contact .contacts p {
 
 body.contact .contact-form {
     margin: 0 10px;
-    font-size: 1.1rem;
+    min-width: 0;
+    padding: 10px 14px;
+    font-size: 1rem;
     border: 1px dashed hsl(85, 55%, 50%);
 }
 
 body.contact .form-subtitle {
     padding: 2px 5px;
     color: #fff;
-    background-color: hsl(85, 55%, 50%);
+    background-color: #37754f;
 }
 
 body.contact .form-row {
-    padding: 2px 10px;
-    font-size: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 10px;
+    margin-bottom: 6px;
+    overflow: visible;
+}
+
+body.contact .form-row label {
+    font-size: 14px;
+    margin-right: 0;
+}
+
+body.contact .form-row label.contact {
+    width: 76px;
+    text-align: left;
+}
+
+body.contact .form-row label input {
+    margin-right: 3px;
+    accent-color: #37754f;
+}
+
+body.contact #contact,
+body.contact .contact-input,
+body.contact #message {
+    scroll-margin-top: 165px;
 }
 
 body.contact .contact-input {
     width: 300px;
+    min-width: 0;
+    max-width: 100%;
     border: 1px solid hsl(0, 0%, 80%);
 }
 
+body.contact #age {
+    width: auto;
+}
+
+body.contact #contact :focus-visible {
+    outline: 2px solid #37754f;
+    outline-offset: 1px;
+}
+
+body.contact .field-error {
+    display: none;
+    font-size: 14px;
+    color: #a52619;
+}
+
+#contact.checked .contact-input:invalid {
+    border-color: #bd3524;
+    background: #fff7f5;
+}
+
+#contact.checked .contact-input:invalid + .field-error {
+    display: block;
+}
+
 body.contact .form-row-button {
-    margin: 5px;
+    text-align: left;
 }
 
 body.contact .send {
     width: 60px;
     height: 30px;
+    margin: 0 8px 0 0;
     font-size: 1rem;
     color: #fff;
     text-align: center;
-    background-color: hsl(85, 55%, 50%);
+    background-color: #37754f;
     border: 0;
     cursor: pointer;
 }
 
+body.contact .send:hover {
+    background-color: #28573b;
+}
+
 body.contact #message {
-    visibility: hidden;
+    margin-top: 10px;
 }
 
 body.contact #submitmessage {
-    padding: 12px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
     font-size: 1rem;
+}
+
+@media screen and (max-width: 720px) {
+    body.contact #main-content {
+        flex-direction: column;
+    }
+
+    body.contact .contacts {
+        padding: 6px 0;
+    }
+
+    body.contact .contact-form {
+        margin: 0;
+        padding: 8px;
+    }
+
+    body.contact #contact,
+    body.contact .contact-input,
+    body.contact #message {
+        scroll-margin-top: 230px;
+    }
+}
+
+@media screen and (max-width: 430px) {
+    body.contact .contact-input {
+        width: 100%;
+    }
 }
 
 /* 关于我们 */
